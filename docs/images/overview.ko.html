@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>claude-duet-agent-bridge 개요</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;background:#f4f1ea;font-family:-apple-system,"Apple SD Gothic Neo","Segoe UI",sans-serif;color:#1d1d1b;padding:48px 56px;word-break:keep-all}
+h1{font-size:44px;letter-spacing:-.5px}
+.sub{font-size:22px;color:#5a5750;margin-top:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px}
+.col{background:#fff;border:2px solid #1d1d1b;border-radius:14px;padding:28px 30px;height:660px;display:flex;flex-direction:column}
+.col.b{border-style:dashed}
+.tag{display:inline-block;font-size:17px;font-weight:700;padding:5px 12px;border-radius:6px;margin-right:8px}
+.ok{background:#1d1d1b;color:#fff}.warn{background:#c2410c;color:#fff}.muted{background:#e8e4da;color:#1d1d1b}
+h2{font-size:32px;margin:14px 0 18px}
+.flow{display:flex;flex-direction:column;gap:16px;flex:1}
+.step{display:flex;align-items:center;gap:14px;font-size:22px}
+.n{flex:0 0 34px;height:34px;border-radius:50%;background:#1d1d1b;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.b .n{background:#c2410c}
+code{font-family:"SF Mono",Menlo,monospace;font-size:18px;background:#f4f1ea;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.foot{border-top:1px solid #d8d3c6;padding-top:14px;font-size:18px;color:#3d3b36;line-height:1.5}
+.big{font-size:30px;font-weight:800;white-space:nowrap}
+</style></head><body>
+<h1>claude-duet-agent-bridge</h1>
+<div class="sub">어떤 AI 에이전트든 → Claude Duet → 결과 회수. 두 경로, Python/Node 내장 기능만.</div>
+<div class="cols">
+ <div class="col a">
+  <div><span class="tag ok">기본 추천</span><span class="tag muted">공식 Slack 커넥터</span></div>
+  <h2>Route A · Slack (예약 실행)</h2>
+  <div class="flow">
+   <div class="step"><span class="n">1</span><span>에이전트가 <code>YYYY-MM-DD-slug.md</code> 작성</span></div>
+   <div class="step"><span class="n">2</span><span><code>relay</code>가 입력 채널에 한 번만 올림</span></div>
+   <div class="step"><span class="n">3</span><span>Duet 예약 작업이 만듦</span></div>
+   <div class="step"><span class="n">4</span><span>Duet이 <code>DUET|id|kind|title</code> + 첨부파일 게시</span></div>
+   <div class="step"><span class="n">5</span><span><code>collect</code>가 허용 작성자 글만 저장</span></div>
+   <div class="step"><span class="n">6</span><span>headless Chrome: JS 오류, 빈 화면, 스크린샷</span></div>
+  </div>
+  <div class="foot"><span class="big">일괄 처리</span> · 속도 = Duet 예약 주기<br>본문 코드 말고 첨부로: Slack이 &lt;&gt;&amp;를 바꾸고 줄바꿈을 지움<br>오프라인 자체검사 <b>PASS 7/7</b></div>
+ </div>
+ <div class="col b">
+  <div><span class="tag warn">비공식 · 약관 위험</span><span class="tag muted">내가 로그인한 창</span></div>
+  <h2>Route B · 브라우저 직결 (즉시)</h2>
+  <div class="flow">
+   <div class="step"><span class="n">1</span><span>에이전트가 <code>ask "prompt"</code> 실행</span></div>
+   <div class="step"><span class="n">2</span><span>로컬 서버 <code>127.0.0.1:8797</code>, 원장 + 멱등 키</span></div>
+   <div class="step"><span class="n">3</span><span>진짜 Chrome 창을 최소화(위장 없음)</span></div>
+   <div class="step"><span class="n">4</span><span>내 비공개 Duet 채널에 입력</span></div>
+   <div class="step"><span class="n">5</span><span>답이 더 바뀌지 않을 때까지 대기</span></div>
+   <div class="step"><span class="n">6</span><span>답 출력</span></div>
+  </div>
+  <div class="foot"><span class="big">약 10초</span> · 실측 3회, macOS<br>하루 상한, PAUSE 파일, 서버 하나 유지, 반복 재시작 금지<br>오프라인 자체검사 <b>PASS 15/15</b></div>
+ </div>
+</div>
+</body></html>

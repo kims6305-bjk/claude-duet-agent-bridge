@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "_comment": "Synthetic conversations.history response in the shape Slack returns (newest first). Message texts reproduce observed connector quirks: no newline after ```, HTML-escaped <>&, connector footer. `_fixture_body` is the test's stand-in for the downloaded file.",
+  "messages": [
+    {"type": "message", "user": "U01DUETUSER", "ts": "1765700400.000500", "text": "just chatting, no header"},
+    {"type": "message", "user": "U01DUETUSER", "ts": "1765700300.000400",
+     "text": "DUET|2026-12-14-trav|app|Traversal test",
+     "files": [
+       {"name": "../../escape.html", "url_private_download": "https://files.slack.com/files-pri/T01-F03/download/escape.html", "_fixture_body": "<p>stays inside its folder</p>"},
+       {"name": "steal.html", "url_private_download": "https://attacker.example/steal.html", "_fixture_body": "must never be fetched"}
+     ]},
+    {"type": "message", "user": "U01STRANGER", "ts": "1765700200.000300",
+     "text": "DUET|2026-12-14-stranger|app|Not from the allowed user",
+     "files": [{"name": "index.html", "url_private_download": "https://files.slack.com/files-pri/T01-F04/download/index.html", "_fixture_body": "<p>ignored</p>"}]},
+    {"type": "message", "user": "U01DUETUSER", "ts": "1765700100.000200",
+     "text": "DUET|2026-12-14-dash|dash|Sales dashboard\nfallback: code in the message text\n```&lt;!DOCTYPE html&gt;\n&lt;h1&gt;Sales &amp; costs&lt;/h1&gt;``` *다음을 사용하여 보냄* Claude"},
+    {"type": "message", "user": "U01DUETUSER", "ts": "1765700000.000100",
+     "text": "DUET|2026-12-14-app|app|Loan calculator\nUses localStorage for the last inputs.\n\n*Sent using* Claude",
+     "files": [
+       {"name": "index.html", "url_private_download": "https://files.slack.com/files-pri/T01-F01/download/index.html", "_fixture_body": "<!DOCTYPE html><html><body><h1>Loan calculator</h1><p>Enter the amount, the rate and the term to see the monthly payment and the total interest.</p><script src=\"app.js\"></script></body></html>"},
+       {"name": "app.js", "url_private_download": "https://files.slack.com/files-pri/T01-F02/download/app.js", "_fixture_body": "document.body.insertAdjacentHTML('beforeend','<p>Ready.</p>')"}
+     ]}
+  ]
+}

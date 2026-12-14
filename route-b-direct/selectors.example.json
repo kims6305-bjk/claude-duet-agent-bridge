@@ -1,0 +1,7 @@
+{
+  "_note": "Measured on the Korean claude.ai UI. The send button's aria-label follows the UI language: Korean is \"보내기\"; English is probably \"Send\" but that is UNVERIFIED. Run `calibrate` to confirm on your own UI.",
+  "input": "[data-testid=messages-composer] textarea",
+  "send": "[data-testid=messages-composer] button[aria-label=\"보내기\"]",
+  "generating": "div[role=status]:not([aria-live]):not([data-part])",
+  "bubble": "div[role=article][aria-label=Claude] [data-row-bubble]"
+}

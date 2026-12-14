@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>claude-duet-agent-bridge overview</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;background:#f4f1ea;font-family:-apple-system,"Apple SD Gothic Neo","Segoe UI",sans-serif;color:#1d1d1b;padding:48px 56px;word-break:keep-all}
+h1{font-size:44px;letter-spacing:-.5px}
+.sub{font-size:22px;color:#5a5750;margin-top:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px}
+.col{background:#fff;border:2px solid #1d1d1b;border-radius:14px;padding:28px 30px;height:660px;display:flex;flex-direction:column}
+.col.b{border-style:dashed}
+.tag{display:inline-block;font-size:17px;font-weight:700;padding:5px 12px;border-radius:6px;margin-right:8px}
+.ok{background:#1d1d1b;color:#fff}.warn{background:#c2410c;color:#fff}.muted{background:#e8e4da;color:#1d1d1b}
+h2{font-size:32px;margin:14px 0 18px}
+.flow{display:flex;flex-direction:column;gap:16px;flex:1}
+.step{display:flex;align-items:center;gap:14px;font-size:22px}
+.n{flex:0 0 34px;height:34px;border-radius:50%;background:#1d1d1b;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.b .n{background:#c2410c}
+code{font-family:"SF Mono",Menlo,monospace;font-size:18px;background:#f4f1ea;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.foot{border-top:1px solid #d8d3c6;padding-top:14px;font-size:18px;color:#3d3b36;line-height:1.5}
+.big{font-size:30px;font-weight:800;white-space:nowrap}
+</style></head><body>
+<h1>claude-duet-agent-bridge</h1>
+<div class="sub">Any AI agent → Claude Duet → result back. Two routes, Python/Node built-ins only.</div>
+<div class="cols">
+ <div class="col a">
+  <div><span class="tag ok">Recommended</span><span class="tag muted">Official Slack connector</span></div>
+  <h2>Route A · Slack (scheduled)</h2>
+  <div class="flow">
+   <div class="step"><span class="n">1</span><span>Agent writes <code>YYYY-MM-DD-slug.md</code></span></div>
+   <div class="step"><span class="n">2</span><span><code>relay</code> posts it once to the inbox channel</span></div>
+   <div class="step"><span class="n">3</span><span>Duet scheduled task builds it</span></div>
+   <div class="step"><span class="n">4</span><span>Duet posts <code>DUET|id|kind|title</code> + file attachments</span></div>
+   <div class="step"><span class="n">5</span><span><code>collect</code> saves allowed-author posts</span></div>
+   <div class="step"><span class="n">6</span><span>Headless Chrome: JS errors, blank page, screenshot</span></div>
+  </div>
+  <div class="foot"><span class="big">batch</span> · speed = your Duet schedule<br>Attachments, not pasted code: Slack escapes &lt;&gt;&amp; and drops newlines<br>Offline selftest <b>PASS 7/7</b></div>
+ </div>
+ <div class="col b">
+  <div><span class="tag warn">Unofficial · ToS risk</span><span class="tag muted">Your own logged-in window</span></div>
+  <h2>Route B · Direct browser (now)</h2>
+  <div class="flow">
+   <div class="step"><span class="n">1</span><span>Agent runs <code>ask "prompt"</code></span></div>
+   <div class="step"><span class="n">2</span><span>Local server <code>127.0.0.1:8797</code>, journal + idempotency key</span></div>
+   <div class="step"><span class="n">3</span><span>Real Chrome window, minimized (no stealth)</span></div>
+   <div class="step"><span class="n">4</span><span>Types into your private Duet channel</span></div>
+   <div class="step"><span class="n">5</span><span>Waits until the answer stops changing</span></div>
+   <div class="step"><span class="n">6</span><span>Prints the answer</span></div>
+  </div>
+  <div class="foot"><span class="big">~10 s</span> · measured, 3 real runs, macOS<br>Daily cap, PAUSE file, one long-running server, never restart in loops<br>Offline selftest <b>PASS 15/15</b></div>
+ </div>
+</div>
+</body></html>
